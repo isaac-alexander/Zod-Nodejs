@@ -1,0 +1,17 @@
+Using Zod with TypeScript in Node.js for validation
+
+npm install zod - install zod
+
+Basic Schema Defination
+Zod makes it incredibly intuitive to define your data schemas. Here’s how you might define a user schema:
+
+import { z } from 'zod';
+
+const UserSchema = z.object({
+    name: z.string().min(2),
+    email: z.string().email(),
+    age: z.number().min(18),
+    isActive: z.boolean().default(true)
+});
+
+type User = z.infer<typeof UserSchema>;
